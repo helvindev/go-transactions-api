@@ -1,0 +1,200 @@
+{
+  "info": {
+    "_postman_id": "go-transactions-api",
+    "name": "Go Transactions API",
+    "description": "API Collection for Go Transactions API Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Guntur\",\n  \"last_name\": \"Saputro\",\n  \"phone_number\": \"0811255501\",\n  \"address\": \"Jl. Kebon Sirih No. 1\",\n  \"pin\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_number\": \"0811255501\",\n  \"pin\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["login"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Protected",
+      "item": [
+        {
+          "name": "Top Up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/topup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["topup"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pay",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100000,\n  \"remarks\": \"Pulsa Telkomsel 100k\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/pay",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["pay"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Transfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_user\": \"b7342e8e-e8e7-4a5d-873e-b1b1bfcddddb\",\n  \"amount\": 30000,\n  \"remarks\": \"Hadiah Ultah\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/transfer",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["transfer"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Transactions Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/transactions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["transactions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Tom\",\n  \"last_name\": \"Araya\",\n  \"address\": \"Jl. Diponegoro No. 215\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/profile",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["profile"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
